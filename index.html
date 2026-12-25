@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron Table | Restaurant in Gujranwala</title>
+<meta name="description" content="Desi food, BBQ and drinks in Gujranwala. See the menu and order on WhatsApp.">
+<link rel="icon" href="data:,">
+
+<style>
+:root {
+  --leaf: #6b1d24;
+  --saffron: #d4a24c;
+  --ink: #1f1b1a;
+  --paper: #fff;
+  --muted: #5c5452;
+  }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+body {
+  font: 1rem/1.5 system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  padding-bottom: 6rem;
+  }
+
+h1,h2,h3 {
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.15;
+    }
+
+.wrap {
+    max-width: 62rem;
+    margin: auto;
+    padding: 0 1rem;
+  }
+
+header {
+    background: #1f1b1a;
+    color: #fff;
+    padding: 3rem 0;
+  }
+
+.hero {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+h1 {
+  font-size: clamp(3rem, 15vw, 5.5rem);
+  color: var(--saffron);
+  }
+
+header p {
+    font-size: 1.15rem;
+    max-width: 28rem;
+    margin: .75rem 0;
+  }
+
+header svg {
+    width: min(100%, 17rem);
+    height: auto;
+    justify-self: center;
+  }
+
+.see {
+    display: inline-block;
+    color: #fff;
+    font-weight: 700;
+    padding: .6rem 0;
+  }
+
+main h2 {
+    font-size: 2rem;
+    color: var(--leaf);
+    margin: 2rem 0 1rem;
+  }
+
+.filters {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+
+button {
+    font: inherit;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 2px solid var(--leaf);
+    border-radius: 2rem;
+    background: var(--paper);
+    color: var(--leaf);
+    cursor: pointer;
+  }
+
+button[aria-pressed=true] {
+    background: var(--leaf);
+    color: #fff;
+  }
+
+.menu {
+    columns: 22rem 2;
+    column-gap: 3rem;
+  }
+
+.group {
+    break-inside: avoid;
+    padding-top: 1.5rem;
+  }
+
+.group[hidden] {
+    display: none;
+  }
+
+h3 {
+    font-size: 1.4rem;
+    border-bottom: 3px solid var(--saffron);
+    padding-bottom: .35rem;
+}
+
+ul {
+    list-style: none;
+  }
+
+li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem 0;
+    border-bottom: 1px solid #e3dcd8;
+  }
+
+li span {
+    display: block;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+li b {
+    white-space: nowrap;
+    font-size: 1.1rem;
+    color: var(--leaf);
+  }
+
+footer {
+    background: #1f1b1a;
+    color: #fff;
+    margin-top: 3rem;
+    padding: 2rem 0;
+  }
+
+footer h2 {
+    margin-bottom: .5rem;
+  }
+
+footer a {
+    color: #fff;
+    display: inline-block;
+    padding: .6rem 0;
+  }
+
+address {
+    font-style: normal;
+  }
+
+.order {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    background: #0b6b3a;
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: .9rem 1.5rem;
+    border-radius: 3rem;
+    border: 2px solid #fff;
+    text-decoration: none;
+  }
+
+:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #fff;
+  }
+
+@media (min-width: 44rem) {
+
+    .hero {
+            grid-template-columns: 1fr;
+        }
+
+    .order {
+            left: auto;
+        }
+      }
+
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div><h1>Saffron Table</h1>
+      <p>Fresh desi food and charcoal BBQ in Gujranwala.</p>
+      <a class="see" href="#menu">See the menu and prices</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="menu">
+  <h2>Menu</h2>
+  <div class="filters" role="group" aria-label="Filter menu">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="desi" aria-pressed="false">Desi</button>
+    <button type="button" data-filter="bbq" aria-pressed="false">BBQ</button>
+    <button type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+  </div>
+  <p id="status" class="sr" role="status" style="position:absolute;left:-999rem"></p>
+  <div class="menu">
+  <section class="group" data-cat="desi" aria-labelledby="h-desi">
+    <h3 id="h-desi">Desi</h3>
+      <ul>
+        <li>
+          <div>
+            <strong>Chicken Karahi (half)</strong>
+            <span>Tomato, ginger and green chilli</span>
+          </div>
+            <b>Rs 1,200</b>
+        </li>
+        
+        <li>
+          <div>
+            <strong>Mutton Handi (half)</strong>
+            <span>Slow cooked in a clay pot</span>
+          </div>
+            <b>Rs 1,900</b>
+        </li>
+        
+        <li>
+          <div>
+            <strong>Daal Makhni</strong>
+            <span>Black lentils with butter</span>
+          </div>
+            <b>Rs 450</b>
+        </li>
+          
+          <li>
+            <div>
+              <strong>Chicken Biryani</strong>
+              <span>One plate, with raita</span>
+            </div>
+              <b>Rs 420</b>
+          </li>
+      </ul>
+  </section>
+
+<section class="group" data-cat="bbq" aria-labelledby="h-bbq">
+  <h3 id="h-bbq">BBQ</h3>
+  <ul>
+    <li>
+      <div>
+        <strong>Chicken Tikka</strong>
+        <span>Leg or chest piece</span>
+      </div>
+        <b>Rs 450</b>
+    </li>
+    
+    <li>
+      <div>
+        <strong>Seekh Kebab (4)</strong>
+        <span>Beef mince, charcoal grilled</span>
+      </div>
+        <b>Rs 700</b>
+    </li>
+      
+      <li>
+        <div>
+          <strong>Malai Boti (8)</strong>
+          <span>Soft, creamy chicken</span>
+        </div>
+          <b>Rs 750</b>
+      </li>
+  </ul>
+</section>
+
+
+<section class="group" data-cat="drinks" aria-labelledby="h-drinks">
+  <h3 id="h-drinks">Drinks</h3>
+  <ul>
+    <li>
+      <div>
+        <strong>Sweet Lassi</strong>
+        <span>Large glass</span>
+      </div>
+        <b>Rs 250</b>
+    </li>
+    
+    <li>
+      <div>
+        <strong>Fresh Lime</strong>
+        <span>With soda or water</span>
+      </div>
+        <b>Rs 180</b>
+    </li>
+    
+    <li>
+      <div>
+        <strong>Kashmiri Chai</strong>
+        <span>Pink tea with nuts</span>
+      </div>
+        <b>Rs 220</b>
+    </li>
+  </ul>
+
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Visit us</h2>
+    <p>Open every day, 12:00 pm to 12:00 am</p>
+    <address>Saffron Table, Gujranwala, Punjab</address>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Saffron+Table+Gujranwala">Find us on Google Maps</a>
+  </div>
+</footer>
+
+<a class="order" href="https://wa.me/923000000000?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20from%20Saffron%20Table.">Order on WhatsApp</a>
+
+<script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const groups = document.querySelectorAll('.group');
+    const status = document.getElementById('status');
+
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+        groups.forEach(g => g.hidden = filter !== 'all' && g.dataset.cat !== filter);
+        status.textContent = 'Showing ' + button.textContent + ' menu';
+  }));
+</script>
+
+</body>
+</html>
